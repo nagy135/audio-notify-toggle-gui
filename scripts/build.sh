@@ -2,13 +2,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APP="$PWD/build/Audio Notify.app"
+APP="$PWD/build/Audio Notify Toggle.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 TARGET="$(uname -m)-apple-macosx13.0"
-xcrun swiftc Sources/Marker.swift -o "$APP/Contents/MacOS/Marker" -target "$TARGET" -O
-codesign --force --sign - "$APP/Contents/MacOS/Marker"
-xcrun swiftc Sources/AudioNotifyApp.swift \
-    -o "$APP/Contents/MacOS/AudioNotify" \
+xcrun swiftc Sources/ToggleMarker.swift -o "$APP/Contents/MacOS/ToggleMarker" -target "$TARGET" -O
+codesign --force --sign - "$APP/Contents/MacOS/ToggleMarker"
+xcrun swiftc Sources/AudioNotifyToggleApp.swift \
+    -o "$APP/Contents/MacOS/AudioNotifyToggle" \
     -target "$TARGET" \
     -framework AppKit -framework SwiftUI -O
 cp Resources/Info.plist "$APP/Contents/Info.plist"

@@ -4,7 +4,7 @@ import Foundation
 guard CommandLine.arguments.count == 2 else { exit(1) }
 let path = CommandLine.arguments[1]
 let file = URL(fileURLWithPath: path)
-guard file.lastPathComponent == "audio-notify-enabled" else { exit(1) }
+guard file.lastPathComponent == "audio-notify-toggle-enabled" else { exit(1) }
 let cache = file.deletingLastPathComponent()
 try FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
 var watcher: DispatchSourceFileSystemObject?

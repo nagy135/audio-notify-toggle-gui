@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-private struct AudioCard: View {
+private struct AudioToggleCard: View {
     let quit: () -> Void
 
     var body: some View {
@@ -13,7 +13,7 @@ private struct AudioCard: View {
                     .frame(width: 42, height: 42)
                     .background(.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Audio notifications on")
+                    Text("Audio Notify Toggle is on")
                         .font(.system(size: 14, weight: .semibold))
                     Text("Click anywhere to stop & quit")
                         .font(.system(size: 12))
@@ -32,12 +32,12 @@ private struct AudioCard: View {
         .keyboardShortcut("q", modifiers: [])
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
         .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(.primary.opacity(0.08)))
-        .accessibilityLabel("Audio notifications on. Turn off audio notifications and quit.")
-        .help("Turn off audio notifications and quit Audio Notify (Q)")
+        .accessibilityLabel("Audio Notify Toggle is on. Turn off audio notifications and quit.")
+        .help("Turn off audio notifications and quit Audio Notify Toggle (Q)")
     }
 }
 
-private final class AudioPanel: NSPanel {
+private final class AudioTogglePanel: NSPanel {
     override var canBecomeKey: Bool { true }
 }
 
@@ -47,11 +47,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var panel: NSPanel?
     private var isQuitting = false
     private let markerPath = FileManager.default.homeDirectoryForCurrentUser
-        .appendingPathComponent(".cache/audio-notify-enabled").path
+        .appendingPathComponent(".cache/audio-notify-toggle-enabled").path
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         installMenu()
-        guard let helper = Bundle.main.url(forAuxiliaryExecutable: "Marker") else {
+        guard let helper = Bundle.main.url(forAuxiliaryExecutable: "ToggleMarker") else {
             showError("The marker helper is missing. Rebuild the app and try again.")
             return
         }
@@ -80,17 +80,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     close(fd)
                 }
                 self.panel?.orderOut(nil)
-                self.showError("The marker helper stopped. Relaunch Audio Notify to enable notifications.")
+                self.showError("The marker helper stopped. Relaunch Audio Notify Toggle to enable notifications.")
             }
         }
 
-        let panel = AudioPanel(
+        let panel = AudioTogglePanel(
             contentRect: NSRect(x: 0, y: 0, width: 332, height: 84),
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
         )
-        panel.title = "Audio Notify — Audio notifications on"
+        panel.title = "Audio Notify Toggle — On"
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = true
@@ -98,7 +98,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.hidesOnDeactivate = false
         panel.isReleasedWhenClosed = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        panel.contentView = NSHostingView(rootView: AudioCard {
+        panel.contentView = NSHostingView(rootView: AudioToggleCard {
             NSApp.terminate(nil)
         })
         self.panel = panel
@@ -135,7 +135,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "Quit Audio Notify", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit Audio Notify Toggle", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         menu.addItem(appItem)
         NSApp.mainMenu = menu
@@ -143,7 +143,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func showError(_ message: String) {
         let alert = NSAlert()
-        alert.messageText = "Audio Notify stopped"
+        alert.messageText = "Audio Notify Toggle stopped"
         alert.informativeText = message
         alert.alertStyle = .warning
         alert.addButton(withTitle: "Quit")

@@ -4,9 +4,9 @@ import tempfile
 import time
 from pathlib import Path
 
-helper = Path(__file__).resolve().parents[1] / 'build/Audio Notify.app/Contents/MacOS/Marker'
+helper = Path(__file__).resolve().parents[1] / 'build/Audio Notify Toggle.app/Contents/MacOS/ToggleMarker'
 with tempfile.TemporaryDirectory() as home:
-    marker = Path(home) / '.cache/audio-notify-enabled'
+    marker = Path(home) / '.cache/audio-notify-toggle-enabled'
     command = [str(helper), str(marker)]
     with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as owner:
         try:
